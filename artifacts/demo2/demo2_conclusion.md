@@ -1,0 +1,7 @@
+**Demo 2 conclusion.** The selected finalist is **Tuned LSTM**, with validation MAE **0.004496**, RMSE **0.006723**, and R² **0.2553**. Its MAE improvement over the 20-day rolling mean is **9.00%**. The validation-MAE advantage over Baseline CNN is **0.31%**. The new grid search evaluated eight LSTM configurations using validation evidence only.
+
+**Accuracy and cost tradeoff.** The runner-up, Baseline CNN, has RMSE 0.006465, compared with 0.006723 for the selected model. The finalist has 115,841 parameters and took 24.4 s to fit; the runner-up has 13,537 parameters and took 5.6 s. The declared MAE objective determines selection; the RMSE and compute costs remain visible tradeoffs, and the small MAE gap is not proof of a reliable advantage.
+
+**Remaining risks.** Architecture selection and HPO reuse one validation period, and only one seed was run. Small gaps may change across seeds or market regimes. The universe consists of the supplied latest constituents, so historical analysis can contain survivorship bias; the number of available securities also changes over time. The model forecasts dispersion, not trading profit, and no profitability claim follows from these metrics. The regime table shows where validation errors are larger.
+
+**Next stage.** Add a Transformer using the same protocol, document its validation-only search, then lock the final model before computing the final test comparison.

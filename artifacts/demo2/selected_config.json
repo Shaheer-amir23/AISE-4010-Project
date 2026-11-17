@@ -1,0 +1,353 @@
+{
+  "target": "Dispersion",
+  "target_definition": "Cross-sectional std of daily adjusted-close returns, ddof=0",
+  "units": "decimal return",
+  "frequency": "NASDAQ trading session",
+  "lookback": 20,
+  "horizon": 1,
+  "seed": 42,
+  "evaluation": "rolling one-step ahead; observed prior validation targets may enter later windows",
+  "split": {
+    "train": {
+      "start": "2010-01-04",
+      "end": "2019-07-03",
+      "observations": 2391
+    },
+    "validation": {
+      "start": "2019-07-05",
+      "end": "2022-08-31",
+      "observations": 797
+    },
+    "test": {
+      "start": "2022-09-01",
+      "end": "2025-11-05",
+      "observations": 798
+    }
+  },
+  "scaler": {
+    "file": "dispersion_scaler.joblib",
+    "fit_partition": "train",
+    "mean": [
+      0.015803892259351904
+    ],
+    "scale": [
+      0.005671788296794242
+    ],
+    "n_samples_seen": 2391
+  },
+  "selected_name": "Tuned LSTM",
+  "selected_kind": "LSTM",
+  "selected_config": {
+    "units": 64,
+    "learning_rate": 0.0005,
+    "batch_size": 32
+  },
+  "selection_rule": "validation MAE; exact ties: parameter count, then model name",
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 10,
+    "restore_best_weights": true
+  },
+  "hpo": {
+    "architecture": "LSTM",
+    "objective": "validation MAE, original units",
+    "trial_count": 8,
+    "epoch_cap_per_trial": 100,
+    "maximum_trial_epochs": 800,
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 10,
+      "restore_best_weights": true
+    },
+    "seed": 42,
+    "configurations": [
+      {
+        "units": 32,
+        "learning_rate": 0.001,
+        "batch_size": 16
+      },
+      {
+        "units": 32,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      {
+        "units": 32,
+        "learning_rate": 0.0005,
+        "batch_size": 16
+      },
+      {
+        "units": 32,
+        "learning_rate": 0.0005,
+        "batch_size": 32
+      },
+      {
+        "units": 64,
+        "learning_rate": 0.001,
+        "batch_size": 16
+      },
+      {
+        "units": 64,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      {
+        "units": 64,
+        "learning_rate": 0.0005,
+        "batch_size": 16
+      },
+      {
+        "units": 64,
+        "learning_rate": 0.0005,
+        "batch_size": 32
+      }
+    ]
+  },
+  "test_evaluated_in_stage2": false,
+  "hpo_wall_seconds": 255.15343970013782,
+  "total_neural_fit_seconds": 348.0095285999123,
+  "environment": {
+    "python": "3.12.0",
+    "tensorflow": "2.18.1",
+    "keras": "3.8.0",
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.5.2",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "devices": [
+      "/physical_device:CPU:0"
+    ],
+    "intra_op_threads": 0,
+    "inter_op_threads": 0
+  },
+  "candidates": {
+    "Baseline MLP": {
+      "kind": "MLP",
+      "config": {
+        "hidden_1": 64,
+        "hidden_2": 32,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/baseline_mlp.keras",
+      "metrics": {
+        "Model": "Baseline MLP",
+        "Kind": "MLP",
+        "MAE": 0.004589003182214144,
+        "RMSE": 0.006615471041306353,
+        "R2": 0.2789048581274939,
+        "Parameters": 3457,
+        "Training_s": 3.231116099981591,
+        "Epochs": 16,
+        "Best_epoch": 6,
+        "Seed": 42,
+        "Inference_s_validation": 0.010236700065433979,
+        "Inference_ms_per_sample_batched": 0.012844040232664968,
+        "Latency_ms_one": 0.4384499043226242
+      }
+    },
+    "Tuned MLP": {
+      "kind": "MLP",
+      "config": {
+        "hidden_1": 64,
+        "hidden_2": 32,
+        "learning_rate": 0.001,
+        "batch_size": 16
+      },
+      "path": "candidates/tuned_mlp.keras",
+      "metrics": {
+        "Model": "Tuned MLP",
+        "Kind": "MLP",
+        "MAE": 0.0045537857906138395,
+        "RMSE": 0.006545176972099026,
+        "R2": 0.2941477364489766,
+        "Parameters": 3457,
+        "Training_s": 4.902194200083613,
+        "Epochs": 12,
+        "Best_epoch": 2,
+        "Seed": 42,
+        "Inference_s_validation": 0.011071600019931793,
+        "Inference_ms_per_sample_batched": 0.013891593500541774,
+        "Latency_ms_one": 0.6319000385701656
+      }
+    },
+    "Baseline CNN": {
+      "kind": "CNN",
+      "config": {
+        "filters": 32,
+        "kernel_size": 3,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/baseline_cnn.keras",
+      "metrics": {
+        "Model": "Baseline CNN",
+        "Kind": "CNN",
+        "MAE": 0.004509440477307427,
+        "RMSE": 0.006464652269817046,
+        "R2": 0.3114089668075687,
+        "Parameters": 13537,
+        "Training_s": 6.242223900044337,
+        "Epochs": 19,
+        "Best_epoch": 9,
+        "Seed": 42,
+        "Inference_s_validation": 0.02122969995252788,
+        "Inference_ms_per_sample_batched": 0.026637013742193075,
+        "Latency_ms_one": 0.6922500906512141
+      }
+    },
+    "Tuned CNN": {
+      "kind": "CNN",
+      "config": {
+        "filters": 32,
+        "kernel_size": 3,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/tuned_cnn.keras",
+      "metrics": {
+        "Model": "Tuned CNN",
+        "Kind": "CNN",
+        "MAE": 0.004509440477307427,
+        "RMSE": 0.006464652269817046,
+        "R2": 0.3114089668075687,
+        "Parameters": 13537,
+        "Training_s": 4.9926234998274595,
+        "Epochs": 19,
+        "Best_epoch": 9,
+        "Seed": 42,
+        "Inference_s_validation": 0.017406800063326955,
+        "Inference_ms_per_sample_batched": 0.02184040158510283,
+        "Latency_ms_one": 0.6135000148788095
+      }
+    },
+    "RNN": {
+      "kind": "RNN",
+      "config": {
+        "units": 64,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/rnn.keras",
+      "metrics": {
+        "Model": "RNN",
+        "Kind": "RNN",
+        "MAE": 0.0047423875609850065,
+        "RMSE": 0.007212804930504578,
+        "R2": 0.14280545604865924,
+        "Parameters": 29057,
+        "Training_s": 7.853094500023872,
+        "Epochs": 11,
+        "Best_epoch": 1,
+        "Seed": 42,
+        "Inference_s_validation": 0.05665079993195832,
+        "Inference_ms_per_sample_batched": 0.07108005010283353,
+        "Latency_ms_one": 1.765300054103136
+      }
+    },
+    "LSTM": {
+      "kind": "LSTM",
+      "config": {
+        "units": 64,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/lstm.keras",
+      "metrics": {
+        "Model": "LSTM",
+        "Kind": "LSTM",
+        "MAE": 0.004523898523616615,
+        "RMSE": 0.006815549919417747,
+        "R2": 0.23462754133924524,
+        "Parameters": 115841,
+        "Training_s": 24.370209299959242,
+        "Epochs": 19,
+        "Best_epoch": 9,
+        "Seed": 42,
+        "Inference_s_validation": 0.12051509995944798,
+        "Inference_ms_per_sample_batched": 0.1512109158838745,
+        "Latency_ms_one": 2.0080499816685915
+      }
+    },
+    "GRU": {
+      "kind": "GRU",
+      "config": {
+        "units": 64,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/gru.keras",
+      "metrics": {
+        "Model": "GRU",
+        "Kind": "GRU",
+        "MAE": 0.0045758205263233065,
+        "RMSE": 0.006829579290582757,
+        "R2": 0.23147335837362248,
+        "Parameters": 87489,
+        "Training_s": 34.52173659997061,
+        "Epochs": 30,
+        "Best_epoch": 20,
+        "Seed": 42,
+        "Inference_s_validation": 0.10504340007901192,
+        "Inference_ms_per_sample_batched": 0.13179849445296352,
+        "Latency_ms_one": 2.1499000722542405
+      }
+    },
+    "TCN": {
+      "kind": "TCN",
+      "config": {
+        "filters": 32,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      },
+      "path": "candidates/tcn.keras",
+      "metrics": {
+        "Model": "TCN",
+        "Kind": "TCN",
+        "MAE": 0.004569661872033925,
+        "RMSE": 0.0067008864616063995,
+        "R2": 0.2601638584743312,
+        "Parameters": 16129,
+        "Training_s": 27.867759900167584,
+        "Epochs": 45,
+        "Best_epoch": 35,
+        "Seed": 42,
+        "Inference_s_validation": 0.04137249989435077,
+        "Inference_ms_per_sample_batched": 0.05191028844962455,
+        "Latency_ms_one": 1.0865500662475824
+      }
+    },
+    "Tuned LSTM": {
+      "kind": "LSTM",
+      "config": {
+        "units": 64,
+        "learning_rate": 0.0005,
+        "batch_size": 32
+      },
+      "path": "candidates/tuned_lstm.keras",
+      "metrics": {
+        "Model": "Tuned LSTM",
+        "Kind": "LSTM",
+        "MAE": 0.004495558936421381,
+        "RMSE": 0.006747074567942927,
+        "R2": 0.24992957073288702,
+        "Parameters": 115841,
+        "Training_s": 30.793591199908406,
+        "Epochs": 29,
+        "Best_epoch": 19,
+        "Seed": 42,
+        "Inference_s_validation": 0.10402880003675818,
+        "Inference_ms_per_sample_batched": 0.1305254705605498,
+        "Latency_ms_one": 1.446399954147637
+      }
+    }
+  },
+  "traditional_baselines": [
+    "Persistence",
+    "Training Mean",
+    "20-Day Rolling Mean"
+  ],
+  "baseline_training_mean": 0.015803892259351904,
+  "git_commit": "7643a81cacbb47e4c33d012d31d30be140747ebe"
+}
