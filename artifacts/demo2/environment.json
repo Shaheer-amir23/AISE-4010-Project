@@ -1,0 +1,15 @@
+{
+  "python": "3.12.0",
+  "tensorflow": "2.18.1",
+  "keras": "3.8.0",
+  "numpy": "2.0.2",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.5.2",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "devices": [
+    "/physical_device:CPU:0"
+  ],
+  "intra_op_threads": 0,
+  "inter_op_threads": 0
+}

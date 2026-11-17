@@ -1,0 +1,55 @@
+{
+  "architecture": "LSTM",
+  "objective": "validation MAE, original units",
+  "trial_count": 8,
+  "epoch_cap_per_trial": 100,
+  "maximum_trial_epochs": 800,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 10,
+    "restore_best_weights": true
+  },
+  "seed": 42,
+  "configurations": [
+    {
+      "units": 32,
+      "learning_rate": 0.001,
+      "batch_size": 16
+    },
+    {
+      "units": 32,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    },
+    {
+      "units": 32,
+      "learning_rate": 0.0005,
+      "batch_size": 16
+    },
+    {
+      "units": 32,
+      "learning_rate": 0.0005,
+      "batch_size": 32
+    },
+    {
+      "units": 64,
+      "learning_rate": 0.001,
+      "batch_size": 16
+    },
+    {
+      "units": 64,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    },
+    {
+      "units": 64,
+      "learning_rate": 0.0005,
+      "batch_size": 16
+    },
+    {
+      "units": 64,
+      "learning_rate": 0.0005,
+      "batch_size": 32
+    }
+  ]
+}
