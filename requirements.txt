@@ -1,0 +1,10 @@
+# AISE 4010 project environment. TensorFlow 2.18.1 needs Python 3.9-3.12.
+tensorflow==2.18.1
+keras==3.8.0
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+matplotlib==3.9.2
+seaborn==0.13.2
+pandas_market_calendars==5.5.0
