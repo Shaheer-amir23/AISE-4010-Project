@@ -9,7 +9,7 @@ The project has two parts:
 1. **Dispersion forecasting:** Predict next-day Nasdaq-100 return dispersion from the previous 20 trading days. A MLP, CNN, RNN, LSTM, GRU, TCN and Transformer are compared against seven statistical baselines, including HAR-X.
 2. **Peer mean reversion:** Build dynamic peer pairs, hedge-ratio spreads and z-scores. Flag dislocations (|z| >= 2) and predict whether they revert before breaking down (triple-barrier label). Dispersion is tested as an extra input (observed, forecast, and an oracle diagnostic), and a cost-aware trading simulation is run.
 
-All splits are chronological: train: 2010-01-04 to 2019-07-03, validation: 2019-07-05 to 2022-08-31, test: 2022-09-01 to 2025-11-05.
+All splits are chronological; the last 3 years are used for test, the 3 before that for validation, and the rest up to 2010 for training: train: 2010-01-04 to 2019-07-03, validation: 2019-07-05 to 2022-08-31, test: 2022-09-01 to 2025-11-05.
 
 ## Dataset / source
 
@@ -21,7 +21,7 @@ Daily OHLCV data for 102 Nasdaq-100 tickers, 1985-01-31 to 2025-11-05 (681,049 r
 | `nasdaq100_latest_symbols.csv` | Ticker, Company_Name |
 | `nasdaq100_latest_ticker_info.csv` | Ticker, Company_Name, Sector, Industry, First_Available_Date, ... |
 
-Source: <!-- TODO: add the download link / provider the CSVs came from -->
+Source: <https://www.kaggle.com/datasets/kpatel528/nasdaq-100-daily-stock-data-19852025>
 
 ## Setup
 
